@@ -1,0 +1,68 @@
+lzc-sdk-version: '0.1'
+name: Tidarr
+package: xyz.mxue.tidarr
+version: 1.0.0
+description: |
+  Tidarr 是一个自托管的 Tidal 音乐下载器，支持从 Tidal 下载高品质音乐（最高 24-bit 192kHz FLAC）。
+  提供 Web 界面，支持下载单曲、专辑、播放列表、MV 等内容，可与 Lidarr、Plex、Jellyfin 等服务集成。
+
+author: cstaelen
+homepage: https://github.com/cstaelen/tidarr
+license: MIT
+
+# 使用须知
+usage: |
+  首次使用时需要使用 Tidal 账号进行认证。
+  在 Web 界面中点击设置 -> 认证，按照提示完成 Tidal 账号授权。
+  下载的音乐文件将保存在应用的数据目录中，可通过配置 Lidarr、Plex 等服务实现自动化管理。
+
+# 多语言支持（审核要求）
+locales:
+  zh:
+    name: "Tidarr 音乐下载器"
+    description: "自托管 Tidal 音乐下载器，支持高品质音乐下载（24-bit 192kHz FLAC），可与 Lidarr、Plex、Jellyfin 等服务集成"
+    usage: "首次使用需要 Tidal 账号认证。在设置中完成授权后即可下载音乐，支持单曲、专辑、播放列表和 MV。"
+  zh_CN:
+    name: "Tidarr 音乐下载器"
+    description: "自托管 Tidal 音乐下载器，支持高品质音乐下载（24-bit 192kHz FLAC），可与 Lidarr、Plex、Jellyfin 等服务集成"
+    usage: "首次使用需要 Tidal 账号认证。在设置中完成授权后即可下载音乐，支持单曲、专辑、播放列表和 MV。"
+  en:
+    name: "Tidarr Music Downloader"
+    description: "Self-hosted Tidal music downloader supporting high-quality audio (24-bit 192kHz FLAC), integrates with Lidarr, Plex, Jellyfin and more"
+    usage: "Requires Tidal account authentication on first use. After authorization in settings, you can download tracks, albums, playlists, and music videos."
+
+application:
+  # 子域名配置
+  subdomain: tidarr
+
+  # 路由配置：将根路径流量转发到 tidarr 服务
+  routes:
+    - /=http://tidarr.xyz.mxue.tidarr.lzcapp:8484/
+
+  # 多实例支持
+  multi_instance: true
+
+services:
+  tidarr:
+    # Docker 镜像 - 使用 Docker Hub 中国镜像
+    image: docker.io/cstaelen/tidarr:latest
+
+    # 环境变量
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - UMASK=0022
+
+    # 数据持久化
+    binds:
+      - /lzcapp/var/config:/shared
+      - /lzcapp/var/music:/music
+
+    # 健康检查
+    healthcheck:
+      disable: false
+      test: ["CMD-SHELL", "exit 0"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

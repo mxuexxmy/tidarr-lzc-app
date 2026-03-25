@@ -1,0 +1,39 @@
+#!/bin/bash
+# 快速推送命令参考
+
+cat << 'COMMANDS'
+╔═══════════════════════════════════════════════════════════════╗
+║           📤 推送 Tidarr 镜像到私有仓库 - 命令参考            ║
+╚═══════════════════════════════════════════════════════════════╝
+
+请在终端中依次执行以下命令：
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# 第一步：登录私有仓库
+docker login dev.mxuexxmy.heiyu.space
+
+# 第二步：标记镜像
+docker tag cstaelen/tidarr:latest dev.mxuexxmy.heiyu.space/tidarr:latest
+
+# 第三步：推送镜像
+docker push dev.mxuexxmy.heiyu.space/tidarr:latest
+
+# 第四步：切换配置文件
+mv lzc-manifest.yml lzc-manifest-dockerhub.yml
+mv lzc-manifest-private.yml lzc-manifest.yml
+
+# 第五步：重新构建 LPK
+lzc-cli project build -o tidarr-private.lpk
+
+# 第六步：安装应用
+lzc-cli app install tidarr-private.lpk
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 提示：
+  • 首次推送需要 5-10 分钟
+  • 确保网络连接稳定
+  • 推送成功后应用将使用私有仓库镜像
+
+COMMANDS

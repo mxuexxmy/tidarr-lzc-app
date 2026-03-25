@@ -1,0 +1,14 @@
+# 构建脚本
+buildscript: sh build.sh
+
+# Manifest 配置文件路径
+manifest: ./lzc-manifest.yml
+
+# 静态内容目录（将打包进 lpk）
+contentdir: ./dist
+
+# LPK 输出路径
+pkgout: ./
+
+# 应用图标（正方形 PNG，大小 < 200KB）
+icon: ./lzc-icon.png
